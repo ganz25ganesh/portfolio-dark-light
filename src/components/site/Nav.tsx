@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Sparkles } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import { ThemeToggle, ThemeToggleButton } from "./ThemeToggle";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -63,7 +64,7 @@ export default function Nav() {
         </div>
 
         <div className="lg:hidden flex items-center gap-2">
-        <ThemeToggleButton />
+        <ThemeToggle />
 
         <button
           type="button"

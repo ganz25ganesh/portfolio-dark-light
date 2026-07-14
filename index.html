@@ -46,16 +46,14 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('gani-theme') || 'system';
-          var resolved = t === 'system'
-            ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-            : t;
+          var t = localStorage.getItem('gani-theme') || 'dark';
+          if (t !== 'light' && t !== 'dark') t = 'dark';
           var root = document.documentElement;
-          root.classList.toggle('dark', resolved === 'dark');
-          root.classList.toggle('light', resolved === 'light');
-          root.style.colorScheme = resolved;
+          root.classList.toggle('dark', t === 'dark');
+          root.classList.toggle('light', t === 'light');
+          root.style.colorScheme = t;
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', resolved === 'dark' ? '#0A0A0F' : '#FFFFFF');
+          if (m) m.setAttribute('content', t === 'dark' ? '#0A0A0F' : '#FFFFFF');
         } catch (e) {}
       })();
     </script>
