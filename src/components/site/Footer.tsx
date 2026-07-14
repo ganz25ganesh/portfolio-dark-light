@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Linkedin, Mail, MessageCircle, Calendar, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function Footer() {
   return (
@@ -60,6 +61,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <a href="#privacy" className="hover:text-foreground">Privacy</a>
             <a href="#accessibility" className="hover:text-foreground">Accessibility</a>
+            <ThemeToggle />
           </div>
         </div>
       </div>

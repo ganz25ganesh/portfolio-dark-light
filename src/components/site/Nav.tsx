@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle, ThemeToggleButton } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -56,9 +57,13 @@ export default function Nav() {
         </div>
 
         <div className="hidden lg:flex items-center gap-2">
+          <ThemeToggle />
           <Button asChild variant="outline-glow" size="sm"><Link to="/resume">Hire Me</Link></Button>
           <Button asChild variant="hero" size="sm"><Link to="/contact">Work With Me</Link></Button>
         </div>
+
+        <div className="lg:hidden flex items-center gap-2">
+        <ThemeToggleButton />
 
         <button
           type="button"
@@ -69,6 +74,7 @@ export default function Nav() {
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
+        </div>
       </nav>
 
       {open && (
