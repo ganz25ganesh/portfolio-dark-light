@@ -1,4 +1,11 @@
 @tailwind base;
+
+/* Content protection: prevent image dragging site-wide */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 @tailwind components;
 @tailwind utilities;
 
