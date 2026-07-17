@@ -18,6 +18,7 @@ export default function CaseStudyDetail() {
   }
 
   const ext = (c as any).extended as ExtendedCase | undefined;
+  const extG = (c as any).extendedGoogle as ExtendedGoogleCase | undefined;
 
   return (
     <>
@@ -27,7 +28,7 @@ export default function CaseStudyDetail() {
           <ArrowLeft className="h-4 w-4" /> All case studies
         </Link>
 
-        {ext ? <Extended c={c} ext={ext} /> : <Standard c={c} />}
+        {extG ? <ExtendedGoogle c={c} ext={extG} /> : ext ? <Extended c={c} ext={ext} /> : <Standard c={c} />}
 
         <div className="mt-16 rounded-3xl glass-strong p-10 text-center">
           <h2 className="text-2xl md:text-3xl font-semibold">Want results like this?</h2>
